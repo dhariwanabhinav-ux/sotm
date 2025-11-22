@@ -1,0 +1,247 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Generative AI — Explore, Learn, Build</title>
+  <meta name="description" content="A scrollable one-page site about Generative AI: what it is, how it works, demos and resources." />
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#0b1220;
+      --accent1:#6ee7b7;
+      --accent2:#60a5fa;
+      --glass: rgba(255,255,255,0.04);
+      --maxw:1100px;
+      --radius:14px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, 'Roboto Mono', 'Courier New', monospace;
+      color-scheme: dark;
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; background:linear-gradient(180deg,#071026 0%, #071020 30%, #0b1220 100%); color:#dbeafe; -webkit-font-smoothing:antialiased; line-height:1.5;
+    }
+
+    .container{max-width:var(--maxw);margin:0 auto;padding:48px 20px}
+    header{position:fixed;left:0;right:0;top:12px;display:flex;align-items:center;justify-content:center;pointer-events:none}
+    .nav{width:100%;max-width:var(--maxw);display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));backdrop-filter: blur(6px);pointer-events:auto}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent1),var(--accent2));display:grid;place-items:center;font-weight:700;color:#04203a}
+    nav a{color:inherit;text-decoration:none;padding:8px 12px;border-radius:8px;font-weight:600;opacity:0.95}
+    nav a:hover{background:var(--glass)}
+
+    section{padding:120px 0;min-height:60vh}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:36px;align-items:center}
+    .hero .eyebrow{font-weight:700;color:var(--accent1);letter-spacing:0.12em}
+    h1{font-size:clamp(32px,5vw,48px);margin:12px 0}
+    p.lead{color:#c7d2fe;opacity:0.95;font-size:18px}
+
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px;margin-top:18px}
+    .feature{padding:18px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));}
+    .feature h3{margin:6px 0}
+    .feature p{margin:0;color:#cbd5e1;font-size:14px}
+
+    .hero-art{position:relative;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(2,6,23,0.7)}
+    .hero-art img{display:block;width:100%;height:100%;object-fit:cover}
+
+    .demo{display:flex;gap:18px;flex-wrap:wrap}
+    .demo .pane{flex:1 1 320px;min-width:260px}
+    .textarea{width:100%;min-height:160px;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;font-family:var(--mono)}
+    .btn{display:inline-block;padding:10px 14px;border-radius:10px;font-weight:700;border:none;cursor:pointer;background:linear-gradient(90deg,var(--accent2),var(--accent1));color:#04203a}
+
+    pre{background:#041124;padding:12px;border-radius:10px;overflow:auto;color:#c7f9e6}
+
+    footer{padding:48px 0;color:#94a3b8;text-align:center}
+
+    html{scroll-behavior:smooth}
+
+    @media (max-width:880px){
+      .hero{grid-template-columns:1fr}
+      header{top:8px}
+      .container{padding:28px 16px}
+    }
+
+    .fade-up{opacity:0;transform:translateY(18px);transition:all 700ms cubic-bezier(.2,.9,.25,1)}
+    .fade-up.visible{opacity:1;transform:none}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="nav">
+      <div class="brand">
+        <div class="logo">GAI</div>
+        <div style="line-height:1">
+          <strong>Generative AI</strong>
+          <div style="font-size:12px;color:#9ca3af">Explore · Learn · Build</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#what">What</a>
+        <a href="#how">How</a>
+        <a href="#models">Models</a>
+        <a href="#demo">Demo</a>
+        <a href="#resources">Resources</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero" id="what">
+      <div>
+        <div class="eyebrow">Intro</div>
+        <h1>Generative AI — Create content from ideas</h1>
+        <p class="lead">Generative AI are models that can create text, images, audio, and code from prompts. This page introduces the core ideas, shows examples, and gives a hands-on demo you can run locally.</p>
+
+        <div style="margin-top:18px" class="card fade-up">
+          <h3>Why it matters</h3>
+          <div class="features">
+            <div class="feature"><strong>Creativity at scale</strong><p>Generate variations, draft ideas, and prototypes in seconds.</p></div>
+            <div class="feature"><strong>Automation</strong><p>Automate content creation and repetitive creative tasks.</p></div>
+            <div class="feature"><strong>New products</strong><p>Power apps: copilots, image generators, data-to-text, and more.</p></div>
+          </div>
+        </div>
+
+        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
+          <a href="#demo" class="btn">Try the demo</a>
+          <a href="#resources" class="btn" style="background:transparent;border:1px solid rgba(255,255,255,0.06);color:var(--accent2)">Resources</a>
+        </div>
+      </div>
+
+      <div class="hero-art">
+        <img src="https://images.unsplash.com/photo-1542751371-adc38448a05e?q=80&w=1400&auto=format&fit=crop&ixlib=rb-4.0.3&s=9f5d9b98f8f5c8a3c9f3c7d3f6c7a2b0" alt="Generative art"/>
+      </div>
+    </section>
+
+    <section id="how" class="fade-up">
+      <div class="card">
+        <h2>How Generative Models Work</h2>
+        <p>At a high level: models learn patterns from large datasets. Given a prompt, they predict likely continuations (text, pixels, tokens). Modern pipelines include pretraining, fine-tuning, and safety/reinforcement steps.</p>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:18px">
+          <div>
+            <h4>Key steps</h4>
+            <ul>
+              <li>Pretraining on large corpora</li>
+              <li>Fine-tuning for tasks</li>
+              <li>Prompt engineering</li>
+              <li>Safety & alignment checks</li>
+            </ul>
+          </div>
+          <div>
+            <h4>Applications</h4>
+            <ul>
+              <li>Text: assistants, summarization, code gen</li>
+              <li>Images: art, design, inpainting</li>
+              <li>Audio: speech synthesis, music</li>
+              <li>Multimodal: image+text tasks</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="models" class="fade-up">
+      <h2>Popular Model Types</h2>
+      <div class="features" style="margin-top:12px">
+        <div class="feature"><h3>Autoregressive Transformers</h3><p>Predict next token — used for GPT-style text generation.</p></div>
+        <div class="feature"><h3>Diffusion Models</h3><p>Iteratively denoise random noise to produce images (used by many image generators).</p></div>
+        <div class="feature"><h3>Encoder-Decoder Models</h3><p>Useful for translation and seq2seq tasks where input and output differ in length.</p></div>
+        <div class="feature"><h3>Variational Autoencoders (VAE)</h3><p>Learn compressed representations and can sample from a latent space.</p></div>
+      </div>
+    </section>
+
+    <section id="demo" class="fade-up">
+      <h2>Interactive Demo (Local — mock)</h2>
+      <p>Type a short prompt and click <em>Generate</em>. This demo is local — replace the JS mock with a real API call to connect to a model provider.</p>
+
+      <div class="demo">
+        <div class="pane card">
+          <label style="font-weight:700">Prompt</label>
+          <textarea id="prompt" class="textarea" placeholder="Write a short story about a robot learning to paint..."></textarea>
+          <div style="margin-top:12px;display:flex;gap:10px;justify-content:flex-end">
+            <button id="run" class="btn">Generate</button>
+          </div>
+        </div>
+
+        <div class="pane card">
+          <label style="font-weight:700">Output</label>
+          <pre id="output" style="min-height:160px">(generated text will appear here)</pre>
+        </div>
+      </div>
+
+      <div style="margin-top:14px">
+        <h3>Example snippet (client-side mock)</h3>
+        <pre><code>// This snippet simulates generation. Replace with API call in production.
+const run = () => {
+  const prompt = document.getElementById('prompt').value.trim();
+  const out = document.getElementById('output');
+  if(!prompt){ out.textContent = 'Please enter a prompt.'; return }
+  // naive mock — reverse words and add flair
+  const words = prompt.split(/\s+/).reverse().join(' ');
+  out.textContent = `✨ Generated (mock):\n${words}\n\n(Replace this block with a real API call to your model.)`;
+}
+</code></pre>
+      </div>
+    </section>
+
+    <section id="resources" class="fade-up">
+      <h2>Resources & Next Steps</h2>
+      <div class="card">
+        <ul>
+          <li>Read research papers on transformers and diffusion models.</li>
+          <li>Experiment with open-source projects and model zoos.</li>
+          <li>Prototype a small assistant or image generator and test safety cases.</li>
+        </ul>
+
+        <h4>Starter checklist</h4>
+        <ol>
+          <li>Choose a model family (text / image / audio).</li>
+          <li>Set up API keys or local runtime.</li>
+          <li>Design prompt templates and guardrails.</li>
+          <li>Create evaluation prompts & bias tests.</li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="fade-up">
+      <h2>FAQ</h2>
+      <div class="card">
+        <details style="margin:8px 0"><summary><strong>Is generative AI safe?</strong></summary><p style="margin:6px 0">It can be useful but also risky. Include content filters, human review, and align models to policy goals before production use.</p></details>
+        <details style="margin:8px 0"><summary><strong>How do I get started?</strong></summary><p style="margin:6px 0">Start small: run pre-built demos, read tutorials, and try fine-tuning a tiny model on a narrow dataset.</p></details>
+      </div>
+    </section>
+
+    <footer>
+      <div style="max-width:var(--maxw);margin:0 auto">
+        <p>Made for learning — adapt and reuse. · © Generative AI Demo</p>
+      </div>
+    </footer>
+  </main>
+
+  <script>
+    // Simple mock-run for demo
+    document.getElementById('run').addEventListener('click', () => {
+      const prompt = document.getElementById('prompt').value.trim();
+      const out = document.getElementById('output');
+      if(!prompt){ out.textContent = '(Please enter a prompt.)'; return }
+
+      // fake generation: create a short paraphrase and small variations
+      const paraphrase = prompt.split(' ').map((w,i)=> i%2? w.split('').reverse().join(''):w).join(' ');
+      const generation = `✨ Mock generation:\n\n${paraphrase}\n\n---\nTips: Try adding style instructions like "in the style of a haiku" or "as a marketing tagline".`;
+      out.textContent = generation;
+
+      // small visual reveal
+      document.querySelectorAll('.fade-up').forEach(el => el.classList.add('visible'));
+    });
+
+    // reveal on scroll (intersection observer)
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible') })
+    }, {threshold:0.12});
+    document.querySelectorAll('.fade-up').forEach(el => io.observe(el));
+  </script>
+</body>
+</html>
